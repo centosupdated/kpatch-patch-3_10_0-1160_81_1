@@ -6,13 +6,16 @@
 %define kernel_ver	3.10.0-1160.81.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		1
+%define rpm_rel		2
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
 #
 # https://bugzilla.redhat.com/2130096
 Source100: CVE-2022-2964.patch
+#
+# https://bugzilla.redhat.com/2152592
+Source101: CVE-2022-4378.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -147,6 +150,9 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Tue Feb 21 2023 Yannick Cote <ycote@redhat.com> [1-2.el7]
+- kernel: stack overflow in do_proc_dointvec and proc_skip_spaces [2152592] {CVE-2022-4378}
+
 * Tue Jan 10 2023 Yannick Cote <ycote@redhat.com> [1-1.el7]
 - kernel: memory corruption in AX88179_178A based USB ethernet device. [2130096] {CVE-2022-2964}
 
